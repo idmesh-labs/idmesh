@@ -29,7 +29,7 @@ an offline or mirrored environment can build without Docker Hub:
 ```sh
 docker build \
   --build-arg BASE_IMAGE=docker.arvancloud.ir/library/ubuntu:24.04 \
-  --build-arg V_VERSION=weekly.2026.50 \
+  --build-arg V_VERSION=0.5.2 \
   -t idmesh/authority ./idmesh-authority
 ```
 
