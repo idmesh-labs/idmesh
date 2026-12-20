@@ -1,0 +1,27 @@
+# Public deployment with automatic HTTPS (ACME).
+#
+# Replace id.example.com with the real domain. Port 80 and 443 must be
+# reachable for the ACME challenge; otherwise use the DNS challenge:
+#   tls {
+#       dns <provider> {env.ACME_DNS_TOKEN}
+#   }
+
+id.example.com {
+	encode zstd gzip
+
+	handle /oauth/* {
+		reverse_proxy authority:8080
+	}
+	handle /federation/* {
+		reverse_proxy authority:8080
+	}
+	handle /.well-known/* {
+		reverse_proxy authority:8080
+	}
+	handle /admin/* {
+		reverse_proxy authority:8080
+	}
+	handle {
+		reverse_proxy console:8081
+	}
+}

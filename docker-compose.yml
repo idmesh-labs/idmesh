@@ -1,0 +1,57 @@
+# Production-style stack for one idmesh authority and its console.
+#
+# The multi-authority demo mesh with fake data lives in
+# idmesh-demo/docker-compose.yml.
+#
+# This file is a Phase 1 skeleton: the Dockerfiles build, but the services only
+# become functional once the authority HTTP API lands in Phase 2.
+
+name: idmesh
+
+services:
+  authority:
+    build:
+      context: ./idmesh-authority
+    image: idmesh/authority:dev
+    restart: unless-stopped
+    environment:
+      IDMESH_MODE: authority
+      IDMESH_NODE_ID: idm:s1.corp
+      IDMESH_LISTEN: 0.0.0.0:8080
+      IDMESH_STORAGE_DRIVER: sqlite
+      IDMESH_STORAGE_DSN: file:/data/idmesh.db
+    volumes:
+      - authority-data:/data
+    ports:
+      - "8080:8080"
+    # Health checks against /healthz are added with the HTTP API in Phase 2.
+
+  console:
+    build:
+      context: ./idmesh-console
+    image: idmesh/console:dev
+    restart: unless-stopped
+    environment:
+      IDMESH_AUTHORITY_ADMIN_URL: http://authority:8080
+      IDMESH_LISTEN: 0.0.0.0:8081
+    depends_on:
+      - authority
+    ports:
+      - "8081:8081"
+
+  # Optional TLS terminator for internal or public deployments. Use one of the
+  # Caddyfiles in deploy/caddy, or the Nginx configs in deploy/nginx.
+  proxy:
+    image: caddy:2-alpine
+    profiles: ["proxy"]
+    restart: unless-stopped
+    volumes:
+      - ./deploy/caddy/Caddyfile.ip-http:/etc/caddy/Caddyfile:ro
+    ports:
+      - "8000:8000"
+    depends_on:
+      - authority
+      - console
+
+volumes:
+  authority-data:

@@ -1,0 +1,22 @@
+# Plain HTTP for a trusted internal network or VPN.
+#
+# Use when the network path is already protected (VLAN, WireGuard, Tailscale)
+# or during development. Federation messages are still signed (and optionally
+# JWE-encrypted) by idmesh itself.
+#
+#   caddy run --config deploy/caddy/Caddyfile.ip-http
+
+http://:8000 {
+	encode gzip
+
+	# Authority API (OAuth, discovery, federation, admin).
+	reverse_proxy /oauth/* authority:8080
+	reverse_proxy /federation/* authority:8080
+	reverse_proxy /.well-known/* authority:8080
+	reverse_proxy /admin/* authority:8080
+	reverse_proxy /healthz authority:8080
+	reverse_proxy /readyz authority:8080
+
+	# Console UI for everything else.
+	reverse_proxy console:8081
+}

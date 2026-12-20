@@ -1,0 +1,58 @@
+# Repository family layout.
+#
+# Each entry below is an independent git repository. The parent repository is a
+# coordination repo: it tracks this file, shared docs, deploy assets and
+# orchestration, and ignores the child directories.
+
+[family]
+name = "idmesh"
+version = "0.1.0"
+license = "MIT"
+
+[[repos]]
+dir = "idmesh-spec"
+purpose = "Protocol contract, OpenAPI documents and conformance vectors"
+language = "yaml"
+status = "scaffolded"
+
+[[repos]]
+dir = "idmesh-authority"
+purpose = "Independent identity authority (idmeshd) and control CLI (idmeshctl)"
+language = "v"
+status = "scaffolded"
+
+[[repos]]
+dir = "idmesh-console"
+purpose = "Login, account and administration UI for an authority"
+language = "v"
+status = "scaffolded"
+
+[[repos]]
+dir = "idmesh-sdk-v"
+purpose = "idmesh SDK for V systems"
+language = "v"
+status = "scaffolded"
+
+[[repos]]
+dir = "idmesh-sdk-js"
+purpose = "idmesh SDK for Node, Deno and browser systems"
+language = "typescript"
+status = "scaffolded"
+
+[[repos]]
+dir = "idmesh-sdk-go"
+purpose = "idmesh SDK for Go systems"
+language = "go"
+status = "scaffolded"
+
+[[repos]]
+dir = "idmesh-sdk-python"
+purpose = "idmesh SDK for Django, Flask and FastAPI systems"
+language = "python"
+status = "scaffolded"
+
+[[repos]]
+dir = "idmesh-demo"
+purpose = "Multi-authority test network with fake data and scenarios"
+language = "docker-compose"
+status = "scaffolded"

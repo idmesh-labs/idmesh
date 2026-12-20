@@ -1,0 +1,18 @@
+# Mutual TLS in front of the authority (optional hardening).
+#
+# Clients must present a certificate signed by the organization CA.
+# Caddy >= 2.8 uses `trust_pool file`; older versions use
+# `trusted_ca_cert_file /etc/caddy/pki/ca.pem`.
+#
+#   caddy run --config deploy/caddy/Caddyfile.mtls
+
+https://10.20.30.40:8443 {
+	tls {
+		client_auth {
+			mode require_and_verify
+			trust_pool file /etc/caddy/pki/ca.pem
+		}
+	}
+
+	reverse_proxy authority:8080
+}

@@ -1,0 +1,28 @@
+# TLS with Caddy's internal CA for IP-only internal networks.
+#
+# Caddy issues a certificate for the IP address (IP SAN) signed by its local
+# root CA. Client machines must trust that root:
+#   caddy trust            # on the client, with the same CA
+# or distribute /data/caddy/pki/authorities/local/root.crt manually.
+#
+#   caddy run --config deploy/caddy/Caddyfile.internal-tls
+
+https://10.20.30.40:8443 {
+	tls internal
+
+	handle /oauth/* {
+		reverse_proxy authority:8080
+	}
+	handle /federation/* {
+		reverse_proxy authority:8080
+	}
+	handle /.well-known/* {
+		reverse_proxy authority:8080
+	}
+	handle /admin/* {
+		reverse_proxy authority:8080
+	}
+	handle {
+		reverse_proxy console:8081
+	}
+}

@@ -1,0 +1,23 @@
+# Every child directory is an independent git repository.
+/idmesh-spec/
+/idmesh-authority/
+/idmesh-console/
+/idmesh-sdk-v/
+/idmesh-sdk-js/
+/idmesh-sdk-go/
+/idmesh-sdk-python/
+/idmesh-demo/
+
+# Local runtime state
+data/
+*.local.toml
+*.local.json
+.env
+.env.*
+!.env.example
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
