@@ -8,10 +8,12 @@ There is no central identity provider. Every authority is sovereign over its own
 namespace, can issue and verify its own tokens, and exchanges signed events with
 the peers it chooses to trust.
 
-**Status: Phase 1 (skeleton).** This repository holds the family map, shared
-documentation, deployment assets and the ADRs. The child repositories are
-scaffolded; the authority daemon, console and SDKs are implemented in later
-phases.
+**Status: working core.** The V authority (OAuth2 code + PKCE, password + TOTP,
+refresh rotation, admin API, signed federation log with peer-token pull), the
+console, and the four SDKs (V, JS/TS, Go, Python) are implemented and tested.
+The Docker demo mesh is runnable. Still planned: WebSocket push stream, JWE
+end-to-end encryption, plugin host and notifiers, magic links, the
+account-link API, rate limiting and full OpenAPI conformance.
 
 ## Design principles
 
@@ -68,19 +70,24 @@ not a repository yet.
 
 ## Quick start
 
-Requires V 0.5.x (or later) and git. Docker is needed only for the demo.
+Requires V 0.5.x (or later) and git. Docker is needed for the demo.
 
 ```sh
-# Authority skeleton
+# Authority (needs an admin token)
 cd idmesh-authority
+export IDMESH_ADMIN_TOKEN=change-me       # PowerShell: $env:IDMESH_ADMIN_TOKEN = 'change-me'
 v run cmd/idmeshd
 
-# Console skeleton
+# Console (another shell)
 cd idmesh-console
 v run src/main.v
+
+# Demo mesh
+cd idmesh-demo
+docker compose up --build
 ```
 
-The demo mesh and Docker images become runnable in later phases; see
+See each project's README for details; the demo is in
 [idmesh-demo](idmesh-demo/README.md).
 
 ## License
