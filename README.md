@@ -18,8 +18,9 @@ SDKs (V, JS/TS, Go, Python) are implemented and tested.
 
 Still open: TLS termination inside the daemon (delegated to Caddy/Nginx, whose
 configs ship here), the optional relay, and full OpenAPI conformance across
-SDKs. The authority Docker image has been built and smoke-tested; the other
-demo images need registry access.
+SDKs. The authority and console Docker images have been built and smoke-tested
+together (console container calling the authority container); the demo's mail
+and SMS base images still need registry access.
 
 ## Design principles
 
