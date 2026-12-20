@@ -23,6 +23,16 @@ docker run -d --name idmesh \
 `docker-compose.yml` in this repository builds the authority and the console
 together. The demo mesh is in `idmesh-demo`.
 
+The Dockerfiles pin the V release with `V_VERSION` and accept `BASE_IMAGE`, so
+an offline or mirrored environment can build without Docker Hub:
+
+```sh
+docker build \
+  --build-arg BASE_IMAGE=docker.arvancloud.ir/library/ubuntu:24.04 \
+  --build-arg V_VERSION=weekly.2026.50 \
+  -t idmesh/authority ./idmesh-authority
+```
+
 ## 3. Addresses and networks
 
 - `listen` is the bind address; `advertise_url` is what peers should use.
