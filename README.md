@@ -17,9 +17,9 @@ console, SMTP, SMS, webhook and HTTP auth plugins. The console and the four
 SDKs (V, JS/TS, Go, Python) are implemented and tested.
 
 Still open: TLS termination inside the daemon (delegated to Caddy/Nginx, whose
-configs ship here), verified Docker image builds (the registry is unreachable
-in the current environment), the optional relay, and full OpenAPI conformance
-across SDKs.
+configs ship here), the optional relay, and full OpenAPI conformance across
+SDKs. The authority Docker image has been built and smoke-tested; the other
+demo images need registry access.
 
 ## Design principles
 
