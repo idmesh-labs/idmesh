@@ -8,12 +8,18 @@ There is no central identity provider. Every authority is sovereign over its own
 namespace, can issue and verify its own tokens, and exchanges signed events with
 the peers it chooses to trust.
 
-**Status: working core.** The V authority (OAuth2 code + PKCE, password + TOTP,
-refresh rotation, admin API, signed federation log with peer-token pull), the
-console, and the four SDKs (V, JS/TS, Go, Python) are implemented and tested.
-The Docker demo mesh is runnable. Still planned: WebSocket push stream, JWE
-end-to-end encryption, plugin host and notifiers, magic links, the
-account-link API, rate limiting and full OpenAPI conformance.
+**Status: working core.** The V authority implements OAuth2 code + PKCE with
+consent, sessions, password + TOTP (with enrollment), magic links, rate
+limiting, refresh rotation, an admin API, account links, JWE end-to-end
+encryption, a signed federation log with peer tokens, WebSocket push in both
+directions, a pull/push sync worker, and a notifier/auth plugin host with
+console, SMTP, SMS, webhook and HTTP auth plugins. The console and the four
+SDKs (V, JS/TS, Go, Python) are implemented and tested.
+
+Still open: TLS termination inside the daemon (delegated to Caddy/Nginx, whose
+configs ship here), verified Docker image builds (the registry is unreachable
+in the current environment), the optional relay, and full OpenAPI conformance
+across SDKs.
 
 ## Design principles
 
