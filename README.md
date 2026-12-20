@@ -16,9 +16,10 @@ directions, a pull/push sync worker, and a notifier/auth plugin host with
 console, SMTP, SMS, webhook and HTTP auth plugins. The console and the four
 SDKs (V, JS/TS, Go, Python) are implemented and tested.
 
-Still open: TLS termination inside the daemon (delegated to Caddy/Nginx, whose
-configs ship here) and endpoint-level OpenAPI conformance. All four SDKs now
-run the shared token-validation conformance corpus from `idmesh-spec`. The
+Still open: endpoint-level OpenAPI conformance. The daemon serves HTTPS
+directly (`tls_cert`/`tls_key`) or behind Caddy/Nginx, whose configs ship here,
+and all four SDKs run the shared token-validation conformance corpus from
+`idmesh-spec`. The
 authority and console Docker images have been built and smoke-tested together
 (console container calling the authority container); the demo's mail and SMS
 base images still need registry access.
