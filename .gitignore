@@ -7,6 +7,7 @@
 /idmesh-sdk-go/
 /idmesh-sdk-python/
 /idmesh-demo/
+/idmesh-relay/
 
 # Local runtime state
 data/

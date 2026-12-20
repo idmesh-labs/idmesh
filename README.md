@@ -17,10 +17,10 @@ console, SMTP, SMS, webhook and HTTP auth plugins. The console and the four
 SDKs (V, JS/TS, Go, Python) are implemented and tested.
 
 Still open: TLS termination inside the daemon (delegated to Caddy/Nginx, whose
-configs ship here), the optional relay, and full OpenAPI conformance across
-SDKs. The authority and console Docker images have been built and smoke-tested
-together (console container calling the authority container); the demo's mail
-and SMS base images still need registry access.
+configs ship here) and full OpenAPI conformance across SDKs. The authority and
+console Docker images have been built and smoke-tested together (console
+container calling the authority container); the demo's mail and SMS base
+images still need registry access.
 
 ## Design principles
 
@@ -57,9 +57,9 @@ shared docs, deployment assets and orchestration only.
 | `idmesh-sdk-go` | SDK for Go systems | Go |
 | `idmesh-sdk-python` | SDK for Django/Flask/FastAPI systems | Python |
 | `idmesh-demo` | Multi-authority test network with fake data | Docker Compose |
+| `idmesh-relay` | Optional NAT-traversal relay for signed envelopes | V (veb) |
 
-The optional relay (NAT traversal for push) is planned for a later phase and is
-not a repository yet.
+The optional relay (NAT traversal for push) lives in `idmesh-relay`.
 
 ## Documentation
 

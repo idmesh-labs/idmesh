@@ -56,3 +56,9 @@ dir = "idmesh-demo"
 purpose = "Multi-authority test network with fake data and scenarios"
 language = "docker-compose"
 status = "scaffolded"
+
+[[repos]]
+dir = "idmesh-relay"
+purpose = "Optional NAT-traversal relay for signed federation envelopes"
+language = "v"
+status = "scaffolded"
