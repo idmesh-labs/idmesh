@@ -69,6 +69,23 @@ docker compose down -v
 6. **IP-only.** Run the `ip-only` profile; everything works without DNS names.
 7. **Relay** (later). Push between two NATed nodes through the relay.
 
+## 4b. API conformance
+
+`scripts/api_conformance.ps1` in this repository is the endpoint-level
+conformance harness for the authority. It builds `idmeshd`, starts it with a
+throwaway data dir, and checks 28 behaviours with curl: discovery, OIDC and
+JWKS, admin auth and user/client creation, the full login/consent/code/PKCE
+token flow, userinfo, refresh rotation and reuse detection, revocation, peer
+tokens, federation pull/keys/links, HTTP push (including idempotency and a
+foreign-issuer rejection) and the WebSocket `hello` exchange. It exits non-zero
+on the first failed check and prints PASS/FAIL per check.
+
+```powershell
+$env:VEXE = 'D:\MyProjects\v\v.exe'
+powershell -ExecutionPolicy Bypass -File scripts/api_conformance.ps1
+# API CONFORMANCE OK
+```
+
 ## 5. Test levels
 
 | Level | What | Tool |
