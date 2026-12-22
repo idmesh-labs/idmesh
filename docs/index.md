@@ -4,15 +4,20 @@ This repository is the family map of the idmesh project: shared documentation,
 deployment assets, architecture decision records and cross-project scripts. The
 child projects are independent git repositories (see `repos.toml`).
 
-## Start here
+- [API reference](api.md) - the protocol surface at a glance
+- [Repository README](https://github.com/idmesh-labs/idmesh/blob/main/README.md)
 
-- [README](../README.md) - what idmesh is and the repository family
+## Architecture and protocol
+
 - [Architecture](architecture.md) - components, modes, identity model, storage
 - [Protocol](protocol.md) - naming, discovery, OAuth2/OIDC, event log, links
 - [Transport](transport.md) - HTTP, WebSocket, tunnels, TLS, rate limits
 - [Trust model](trust-model.md) - explicit pairwise trust, bundles, keys
 - [Threat model](threat-model.md) - adversaries, threats, mitigations
 - [Security](security.md) - crypto profile, secrets, token validation, audit
+
+## Building with idmesh
+
 - [Plugin development](plugin-development.md)
 - [SDK integration](sdk-integration.md)
 - [Deployment](deployment.md) - Docker, proxies, VPNs, backup, hardening
