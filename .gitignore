@@ -1,6 +1,7 @@
 # Every child directory is an independent git repository.
 /idmesh-spec/
 /idmesh-authority/
+/authority-go/
 /idmesh-console/
 /idmesh-sdk-v/
 /idmesh-sdk-js/
