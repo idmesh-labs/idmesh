@@ -123,6 +123,42 @@ Rules:
 - The plugin is configured with a URL and a secret in `config.toml`; it is
   enabled explicitly by an administrator.
 
+## 4b. User-data projection plugin (V and Go authorities)
+
+Both `idmesh-labs/authority` (V) and `idmesh-labs/authority-go` (Go) let an
+operator override the user details the authority receives and shares. Every
+projection of user data passes through a `UserDataPlugin`:
+
+| Surface | Applies to | Default fields |
+| --- | --- | --- |
+| `userinfo` | `GET /userinfo` | `sub`, `name`, `email`, `email_verified` |
+| `token` | extra claims in signed access tokens | `sub`, `name`, `email`, `email_verified`, `preferred_username` |
+| `admin` | `GET/POST /admin/v1/users` | `uid`, `fqid`, `username`, `display_name`, `email`, `status`, `mfa_enabled` |
+
+In-process, implement `UserDataPlugin` and assign it to `service.user_data_plugin`
+(V: `project(ctx UserDataContext) !map[string]json2.Any`; Go:
+`Project(ctx UserDataContext) (map[string]any, error)`).
+
+Out-of-process, configure `user_data_plugin_url` and `user_data_plugin_secret`
+(or `IDMESH_USER_DATA_PLUGIN_URL` / `IDMESH_USER_DATA_PLUGIN_SECRET`). The
+authority POSTs:
+
+```http
+POST <url>
+Content-Type: application/json
+X-Plugin-Secret: <secret>
+
+{ "surface": "userinfo", "user": {...}, "base": {...},
+  "client_id": "shop", "node_id": "idm:s1.corp" }
+```
+
+and expects a JSON object of claims. Fields can be added, replaced or removed
+per surface. Protocol invariants are enforced by the authority: token fields
+`iss`, `sub`, `aud`, `exp`, `iat`, `jti`, `nonce`, `acr`, `amr`; `/userinfo`
+`sub` from the verified token; admin `uid` and `fqid` from the stored record.
+Failures log and fall back to the base claims. A single HTTP plugin works with
+both the V and Go authorities because the wire contract is identical.
+
 ## 5. Configuration schema
 
 Each plugin declares a JSON Schema (`plugin.json`) with its name, version,
