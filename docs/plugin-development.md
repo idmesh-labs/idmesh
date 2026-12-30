@@ -131,9 +131,12 @@ projection of user data passes through a `UserDataPlugin`:
 
 | Surface | Applies to | Default fields |
 | --- | --- | --- |
-| `userinfo` | `GET /userinfo` | `sub`, `name`, `email`, `email_verified` |
-| `token` | extra claims in signed access tokens | `sub`, `name`, `email`, `email_verified`, `preferred_username` |
-| `admin` | `GET/POST /admin/v1/users` | `uid`, `fqid`, `username`, `display_name`, `email`, `status`, `mfa_enabled` |
+| `userinfo` | `GET /userinfo` | `sub`, `email`, `email_verified`, `avatar`, `additional` |
+| `token` | extra claims in signed access tokens | `sub`, `email`, `email_verified`, `preferred_username`, `avatar`, `additional` |
+| `admin` | `GET/POST/PATCH /admin/v1/users` | `uid`, `fqid`, `username`, `email`, `status`, `mfa_enabled`, `additional` |
+
+`additional` is a user-editable JSON object with predefined `name` and `avatar`
+keys (`name` replaced the old flat `display_name` field).
 
 In-process, implement `UserDataPlugin` and assign it to `service.user_data_plugin`
 (V: `project(ctx UserDataContext) !map[string]json2.Any`; Go:
